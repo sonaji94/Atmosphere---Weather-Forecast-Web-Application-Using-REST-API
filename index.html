@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather Forecast App</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="background-decorations">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <main class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo">
+        <i class="fa-solid fa-cloud-sun-rain"></i>
+        <span>Atmosphere</span>
+      </div>
+      <!-- Unit Switcher -->
+      <div class="unit-toggle" role="group" aria-label="Temperature unit selection">
+        <button id="btnCelsius" class="unit-btn active" data-unit="C">°C</button>
+        <button id="btnFahrenheit" class="unit-btn" data-unit="F">°F</button>
+      </div>
+    </header>
+
+    <!-- Search Section -->
+    <section class="search-section">
+      <form id="searchForm" class="search-bar">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input
+          type="text"
+          id="locationInput"
+          placeholder="Search for city or location (e.g., London, Tokyo, New York)..."
+          autocomplete="off"
+          required
+        />
+        <button type="button" id="geoBtn" class="icon-button" title="Use current location">
+          <i class="fa-solid fa-location-crosshairs"></i>
+        </button>
+        <button type="submit" class="search-btn">
+          <span>Search</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </form>
+
+      <!-- Quick Suggestion Chips -->
+      <div class="quick-chips">
+        <span class="chips-label">Popular:</span>
+        <button class="chip" data-city="London">London</button>
+        <button class="chip" data-city="New York">New York</button>
+        <button class="chip" data-city="Tokyo">Tokyo</button>
+        <button class="chip" data-city="Paris">Paris</button>
+        <button class="chip" data-city="Dubai">Dubai</button>
+      </div>
+    </section>
+
+    <!-- Loading State -->
+    <div id="loadingState" class="status-box hidden">
+      <div class="spinner"></div>
+      <p>Fetching the latest weather data...</p>
+    </div>
+
+    <!-- Error State -->
+    <div id="errorState" class="status-box error hidden">
+      <i class="fa-solid fa-triangle-exclamation error-icon"></i>
+      <h3 id="errorMessage">Unable to find location</h3>
+      <p>Please double-check the spelling or try searching another city.</p>
+    </div>
+
+    <!-- Weather Content Card -->
+    <section id="weatherCard" class="weather-card hidden">
+      <!-- Main Info -->
+      <div class="main-info">
+        <div class="location-details">
+          <div class="location-name-wrap">
+            <i class="fa-solid fa-location-dot"></i>
+            <h1 id="cityName">London</h1>
+          </div>
+          <p id="regionCountry" class="region-country">City of London, United Kingdom</p>
+          <p id="localTime" class="local-time"><i class="fa-regular fa-clock"></i> <span>--:--</span></p>
+        </div>
+
+        <div class="weather-visual">
+          <img id="weatherIcon" src="" alt="Weather Condition" />
+          <p id="weatherCondition" class="condition-text">Partly Cloudy</p>
+        </div>
+      </div>
+
+      <!-- Temperature Display -->
+      <div class="temperature-hero">
+        <div class="temp-wrapper">
+          <span id="tempValue" class="temp-number">--</span>
+          <span id="tempUnit" class="temp-symbol">°C</span>
+        </div>
+        <p class="feels-like">
+          Feels like <span id="feelsLikeValue">--</span><span id="feelsLikeUnit">°C</span>
+        </p>
+      </div>
+
+      <!-- Detail Cards Grid -->
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-header">
+            <i class="fa-solid fa-droplet"></i>
+            <span>Humidity</span>
+          </div>
+          <div class="metric-value">
+            <span id="humidityValue">--</span>%
+          </div>
+          <div class="metric-footer" id="humidityDesc">Normal level</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-header">
+            <i class="fa-solid fa-wind"></i>
+            <span>Wind</span>
+          </div>
+          <div class="metric-value">
+            <span id="windValue">--</span> <span id="windUnit">km/h</span>
+          </div>
+          <div class="metric-footer" id="windDirection">Direction: --</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-header">
+            <i class="fa-solid fa-sun"></i>
+            <span>UV Index</span>
+          </div>
+          <div class="metric-value">
+            <span id="uvValue">--</span>
+          </div>
+          <div class="metric-footer" id="uvLevel">Low</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-header">
+            <i class="fa-solid fa-shield-virus"></i>
+            <span>Air Quality</span>
+          </div>
+          <div class="metric-value">
+            <span id="aqiBadge" class="aqi-badge">--</span>
+          </div>
+          <div class="metric-footer" id="aqiDesc">US EPA Index</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-header">
+            <i class="fa-solid fa-gauge-high"></i>
+            <span>Pressure</span>
+          </div>
+          <div class="metric-value">
+            <span id="pressureValue">--</span> <span class="sub-unit">mb</span>
+          </div>
+          <div class="metric-footer">Atmospheric</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-header">
+            <i class="fa-solid fa-eye"></i>
+            <span>Visibility</span>
+          </div>
+          <div class="metric-value">
+            <span id="visibilityValue">--</span> <span id="visibilityUnit">km</span>
+          </div>
+          <div class="metric-footer">Clear view</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>Powered by <a href="https://www.weatherapi.com/" target="_blank" rel="noopener">WeatherAPI.com</a></p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
